@@ -24,7 +24,7 @@
               <v-row>
                 <v-col v-for="i in Array.from({ length: 2 }, (_, index) => 2 - index)" :key="i" cols="6"
                        class="px-0 py-1" :class="holderList[i+28] && holderList[i+28].payedFile ? 'bck-green' : ''">
-                  <v-sheet rounded outlined elevation="1" class="mx-0 boxsize100" :class="isSold(holderList[i+28]) ? 'holder-name-bck' : ''" @click="getHolderForEdit(holderList[i+28])">
+                  <v-sheet rounded outlined elevation="1" class="mx-0 boxsize100" :class="isSold(holderList[i+28]) ? 'holder-name-bck' : ''" @click="openFlatChart(holderList[i+28])">
                     <div class="flat-heading" :class="getStatus(i+28)">
                       <span class="flat-number">{{ i+29 }}</span>
                       <span class="flat-details" dir="ltr">{{ getFlatDetails(holderList[i+28]) }}</span>
@@ -36,7 +36,7 @@
               <v-row>
                 <v-col v-for="i in Array.from({ length: 28 }, (_, index) => 28 - index)" :key="i" cols="3"
                        class="px-0 py-1 j-center">
-                  <v-sheet rounded outlined elevation="1" class="mx-0 boxsize50" :class="isSold(holderList[i]) ? 'holder-name-bck' : ''" @click="getHolderForEdit(holderList[i])">
+                  <v-sheet rounded outlined elevation="1" class="mx-0 boxsize50" :class="isSold(holderList[i]) ? 'holder-name-bck' : ''" @click="openFlatChart(holderList[i])">
                     <div class="flat-heading" :class="getStatus(i)">
                       <span class="flat-number">{{ i + 1 }}</span>
                       <span class="flat-details" dir="ltr">{{ getFlatDetails(holderList[i]) }}</span>
@@ -48,7 +48,7 @@
               <v-row>
                 <v-col v-for="i in Array.from({ length: 1 }, (_, index) => 1 - index)" :key="i" cols="6"
                        class="px-0 py-1" :class="holderList[i-1] && holderList[i-1].payedFile ? 'bck-green' : ''">
-                  <v-sheet rounded outlined elevation="1" class="mx-0 boxsize100" :class="isSold(holderList[i-1]) ? 'holder-name-bck' : ''" @click="getHolderForEdit(holderList[i-1])">
+                  <v-sheet rounded outlined elevation="1" class="mx-0 boxsize100" :class="isSold(holderList[i-1]) ? 'holder-name-bck' : ''" @click="openFlatChart(holderList[i-1])">
                     <div class="flat-heading" :class="getStatus(i-1)">
                       <span class="flat-number">{{ i }}</span>
                       <span class="flat-details" dir="ltr">{{ getFlatDetails(holderList[i-1]) }}</span>
@@ -76,7 +76,7 @@
               <v-row>
                 <v-col v-for="i in Array.from({ length: 2 }, (_, index) => 2 - index)" :key="i" cols="6"
                        class="px-0 py-1" :class="holderList[i+60] && holderList[i+60].payedFile ? 'bck-green' : ''">
-                  <v-sheet rounded outlined elevation="1" class="mx-0 boxsize100" :class="isSold(holderList[i+60]) ? 'holder-name-bck' : ''" @click="getHolderForEdit(holderList[i+60])">
+                  <v-sheet rounded outlined elevation="1" class="mx-0 boxsize100" :class="isSold(holderList[i+60]) ? 'holder-name-bck' : ''" @click="openFlatChart(holderList[i+60])">
                     <div class="flat-heading" :class="getStatus(i+60)">
                       <span class="flat-number">{{ i+61 }}</span>
                       <span class="flat-details" dir="ltr">{{ getFlatDetails(holderList[i+60]) }}</span>
@@ -88,7 +88,7 @@
               <v-row>
                 <v-col v-for="i in Array.from({ length: 28 }, (_, index) => 28 - index)" :key="i" cols="3"
                         class="px-0 py-1 j-center">
-                  <v-sheet rounded outlined elevation="1" class="mx-0 boxsize50" :class="isSold(holderList[i+32]) ? 'holder-name-bck' : ''" @click="getHolderForEdit(holderList[i+32])">
+                  <v-sheet rounded outlined elevation="1" class="mx-0 boxsize50" :class="isSold(holderList[i+32]) ? 'holder-name-bck' : ''" @click="openFlatChart(holderList[i+32])">
                     <div class="flat-heading" :class="getStatus(i+32)">
                       <span class="flat-number">{{ i + 33 }}</span>
                       <span class="flat-details" dir="ltr">{{ getFlatDetails(holderList[i+32]) }}</span>
@@ -100,7 +100,7 @@
               <v-row>
                 <v-col v-for="i in Array.from({ length: 2 }, (_, index) => 2 - index)" :key="i" cols="6"
                        class="px-0 py-1" :class="holderList[i+30] && holderList[i+30].payedFile ? 'bck-green' : ''">
-                  <v-sheet rounded outlined elevation="1" class="mx-0 boxsize100" :class="isSold(holderList[i+30]) ? 'holder-name-bck' : ''" @click="getHolderForEdit(holderList[i+30])">
+                  <v-sheet rounded outlined elevation="1" class="mx-0 boxsize100" :class="isSold(holderList[i+30]) ? 'holder-name-bck' : ''" @click="openFlatChart(holderList[i+30])">
                     <div class="flat-heading" :class="getStatus(i+30)">
                       <span class="flat-number">{{ i+31 }}</span>
                       <span class="flat-details" dir="ltr">{{ getFlatDetails(holderList[i+30]) }}</span>
@@ -114,7 +114,6 @@
         </v-col>
       </v-row>
 
-      <holder-form ref="holderForm"/>
       <camera ref="camera" @captured="addMediaItems" />
       <modal-dialog ref="modalDialog"/>
 
@@ -128,7 +127,6 @@
 <script>
 import apiService from "../../services/apiService";
 import { HOLDER_MODEL, PRICELIST_MODEL, WORKING_FOLDER_ID, GLOBAL_PICS_FOLDER_ID, viewGDFile} from "../../constants/constants";
-import holderForm from "./HolderForm.vue"
 import Camera from "../../../../camera/frontend";
 import GooglePicker from "./../GooglePicker.vue";
 import { GoogleFileViewerModal as modalDialog } from '../../../../google/frontend';
@@ -136,12 +134,11 @@ import SpecificServiceEndPoints from "../../services/specificServiceEndPoints";
 
 export default {
 	name: "holders-dash",
-  components: {holderForm, Camera, GooglePicker, modalDialog},
+  components: {Camera, GooglePicker, modalDialog},
   data() {
     return {
       holderList: [],
       pricesByFlatId: {},
-      holder: {},
       globalPicFolderId: GLOBAL_PICS_FOLDER_ID,
     };
   },
@@ -185,10 +182,14 @@ export default {
       return flat ? `(${flat.flatArea}/${flat.rooms})` : "";
     },
 
-    async getHolderForEdit(item) {
-      if (!item?._id) return;
-      this.holder = item;
-      await this.$refs.holderForm.open(this.holder, false);
+    // Tile clicks look up the chart by flatId and reuse the shared Drive viewer.
+    async openFlatChart(holder) {
+      const flat = holder && this.pricesByFlatId[holder.flatId];
+      if (!flat || !flat.flatChart || !flat.flatChart.trim()) {
+        window.alert("אין תוכנית לדירה זו");
+        return;
+      }
+      await this.openFile(flat.flatChart);
     },
 
     getStatus (i) {
@@ -200,6 +201,7 @@ export default {
       }
     },
 
+    // The toolbar camera captures general project media, without selecting a flat.
     callCamera() {
       this.$refs.camera.toggleCamera();
     },
@@ -231,9 +233,10 @@ export default {
       }
     },
 
+    // General uploads keep the existing filename format without a flat number.
     askForMediaName(media) {
       const defaultType = media && media.mediaType === "video" ? "video" : "pic";
-      const defaultName = `holder-${this.holder.flatId || defaultType}-${new Date().toISOString().slice(0, 10)}`;
+      const defaultName = `holder-${defaultType}-${new Date().toISOString().slice(0, 10)}`;
       const name = window.prompt("Media name", defaultName);
 
       if (name === null) return null;
@@ -259,6 +262,7 @@ export default {
       this.openFile(file.fileId);
     },
 
+    // Charts and toolbar gallery files share the same Google Drive modal.
     async openFile(fileId) {
        await viewGDFile(fileId, this.$refs.modalDialog);
     },
