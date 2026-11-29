@@ -59,6 +59,7 @@ export const DIARY_MOBILE_HEADERS = [
     // { text: "תאור יום", value: "description",   class: "mobile-headers",    groupable: false,   align: "right", width: "15%"}
 ];
 export const LEADS_HEADERS = [
+    { text: "דירה עיקרית", value: "mainFlatId", class: "mobile-headers", groupable: false, align: "right", width: "7%" },
     { text: "שם", value: "name",                class: "mobile-headers",    groupable: false,   align: "right", width: "10%"},
     { text: "טלפון", value: "phone",            class: "mobile-headers",    groupable: false,   align: "right", width: "10%"},
     { text: "סטטוס", value: "status",           class: "mobile-headers",    groupable: false,   align: "right", width: "10%"},
@@ -120,6 +121,7 @@ export const NEW_DIARY = {
     description: "",
 };
 export const NEW_LEAD = {
+    mainFlatId: null,
     last_update: new Date(),
     name: "",
     phone: "",

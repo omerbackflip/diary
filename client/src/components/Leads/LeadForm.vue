@@ -40,15 +40,18 @@
                                   append-icon="mdi-whatsapp" @click:append="sendWhatsapp(lead.phone)" style="font-size: small;"></v-text-field>
                   </v-col>
                   <v-col cols="4">
-                    <v-combobox v-model="lead.arrivedFrom" :items="arrivedList" label="הגיע אלינו מ.." reverse :allow-overflow="false" dense></v-combobox>
-                  </v-col>
-                  <v-col cols="4">
                     <v-combobox v-model="lead.status" :items="statusList" label="סטטוס" reverse :allow-overflow="false" dense></v-combobox>
                   </v-col>
                   <v-col cols="4">
                     <v-combobox v-model="lead.interested" :items="interestedList" label="מעוניין ב.." reverse :allow-overflow="false" dense></v-combobox>
                   </v-col>
-                  <v-col cols="12">
+                  <v-col cols="4">
+                    <v-text-field v-model.number="lead.mainFlatId" type="number" min="1" step="1" label="דירה עיקרית" dense clearable :rules="[value => value == null || value === '' || (Number.isInteger(Number(value)) && Number(value) > 0) || 'יש להזין מספר דירה שלם וחיובי']"></v-text-field>
+                  </v-col>
+                  <v-col cols="3">
+                    <v-combobox v-model="lead.arrivedFrom" :items="arrivedList" label="הגיע אלינו מ.." reverse :allow-overflow="false" dense></v-combobox>
+                  </v-col>
+                  <v-col cols="9">
                     <v-text-field v-model="lead.email" label="Email" @focus="$event.target.select()" dense></v-text-field>
                   </v-col>
                   <v-col cols="12">
@@ -152,7 +155,8 @@ export default {
     methods: {
       async open(lead, isNewLead) {
         this.isNewLead = isNewLead;
-        this.lead = lead 
+        this.lead = lead
+        this.$set(this.lead, "mainFlatId", lead.mainFlatId == null ? null : Number(lead.mainFlatId));
         this.lead.last_update = moment(this.lead.last_update).format('YYYY-MM-DD');
         this.lead.trackDate = this.lead.trackDate ? moment(this.lead.trackDate).format('YYYY-MM-DD') : null;
         this.trackPickerDate = (this.lead.trackDate || dateKeyInTimeZone(new Date(), israeliCalendarConfig.timezone)).slice(0, 7);
@@ -181,6 +185,8 @@ export default {
 
       // saveDiary: async function () {
       async saveDiary() {
+        if (!this.$refs.form.validate()) return;
+        this.lead.mainFlatId = this.lead.mainFlatId == null || this.lead.mainFlatId === '' ? null : Number(this.lead.mainFlatId);
         try {
           this.isLoading = true
           if (this.lead.trackDate) {
@@ -200,7 +206,7 @@ export default {
           if (this.isNewLead)  {
             response = await apiService.create(this.lead, {model: LEAD_MODEL});
           } else {
-            response = await apiService.updateEntity({_id:this.lead._id}, this.lead, { model: LEAD_MODEL });
+            response = await apiService.updateEntity({_id:this.lead._id}, this.lead, { model: LEAD_MODEL, runValidators: true });
           } 
           if (response) {
             this.dialogLeadForm = false;

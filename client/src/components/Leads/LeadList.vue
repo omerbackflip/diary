@@ -27,7 +27,7 @@
           dense>
 
           <template v-slot:top>
-            <v-toolbar flat class="mt-5 mb-3" >
+            <v-toolbar flat class="mt-5 mb-3 lead-toolbar" height="auto">
               <v-row no-gutters style="justify-content: stretch;">
                 <v-col cols="4" md="1">
                   <v-toolbar-title>({{ filteredLeads.length.toLocaleString() }}) {{ allLeadList.length.toLocaleString() }} </v-toolbar-title>
@@ -53,14 +53,17 @@
                 <v-col cols="2" md="1" style="text-align-last: center;" v-if="role==='admin'">
                   <v-btn x-small @click="getNewLeads" class="btn btn-danger"> Leads <v-icon small>mdi-refresh</v-icon></v-btn>
                 </v-col>
-                <v-col cols="4" md="2">
+                <v-col cols="3" md="2">
                   <v-combobox v-model="statusFilter" :items="statusList" label="סטטוס" reverse :allow-overflow="false" dense clearable></v-combobox>
                 </v-col>
                 <v-col cols="4" md="2" class="px-3">
                   <v-combobox v-model="arrivedFilter" :items="arrivedList" label="הגיע אלינו מ..." reverse :allow-overflow="false" dense clearable></v-combobox>
                 </v-col>
-                <v-col cols="4" md="2">
+                <v-col cols="4" md="1">
                   <v-combobox v-model="interestFilter" :items="interestList" label="מעונין ב..." reverse :allow-overflow="false" dense clearable></v-combobox>
+                </v-col>
+                <v-col cols="1" md="1">
+                  <v-text-field v-model.number="mainFlatFilter" type="number" min="1" step="1" dense hide-details></v-text-field>
                 </v-col>
               </v-row>
             </v-toolbar>
@@ -68,6 +71,7 @@
 
           <template v-slot:item="{ item, headers }">
             <tr style="border-bottom: hidden; vertical-align: text-top;" @click="getLeadForEdit(item)">
+              <td><span>{{ item.mainFlatId }}</span></td>
               <td :class="{ 'eli-highlight': item.description && item.description.trim().startsWith('אלי:') }"><span>{{item.name}}</span></td>
               <td><span :class="{ 'red--text font-weight-bold': item.isDuplicate }">{{item.phone}}</span></td>
               <td :style="item.status ? {} : { backgroundColor: 'pink' }"><span>{{item.status}}</span></td>
@@ -302,6 +306,7 @@ export default {
       statusFilter: '',
       arrivedFilter: '',
       interestFilter: '',
+      mainFlatFilter: null,
       adNameFilter: '',
       statusList: [],
       arrivedList: [],
@@ -396,14 +401,15 @@ export default {
           .filter(Boolean)
           .some(field => String(field).toLowerCase().includes(this.search.toLowerCase()));
 
-        return matchesStatus && matchesArrived && matchesInterest && matchesAdName && matchesSearch;
+        const matchesFlat = this.mainFlatFilter == null || this.mainFlatFilter === '' || lead.mainFlatId === Number(this.mainFlatFilter);
+        return matchesFlat && matchesStatus && matchesArrived && matchesInterest && matchesAdName && matchesSearch;
       });
 
       return filtered;
     },
 
     exportLeads() {
-      return this.$formatDataForExport(this.allLeadList);
+      return this.$formatDataForExport(this.filteredLeads);
     },
 
     filteredPhoneReportItems() {
