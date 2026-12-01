@@ -213,6 +213,7 @@ export default {
             this.newPicsList = [];
             this.isLoading =  false;
             this.resolve(true);
+            this.$emit('saved');
           }
         } catch (error) {
           this.msg = JSON.stringify(error.message);
@@ -229,6 +230,7 @@ export default {
           const response = await apiService.deleteOne({model: LEAD_MODEL,id});
           if (response) {
             this.dialogLeadForm = false;
+            this.$emit('saved');
           }
         }
       },

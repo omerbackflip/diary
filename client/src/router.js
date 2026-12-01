@@ -7,6 +7,11 @@ export default new Router({
   mode: "hash",
   routes: [
     {
+      path: "/flatFollowups",
+      name: "flat-followups",
+      component: () => import("./components/Leads/FlatFollowups.vue")
+    },
+    {
       path: "/",
       name: "lead-list",
       component: () => import("./components/Leads/LeadList")

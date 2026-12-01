@@ -101,6 +101,7 @@ export default {
             googleConnectMenuItem: 'Google (Not Connected)',
             importData: [], // EXCEL
             links: [
+                {icon: 'event_note', text: 'מעקב לידים לפי דירה', route: '/flatFollowups'},
                 {icon: 'folder', text: 'רשימת לידים', route: '/'},
                 {icon: 'folder', text: 'יומן פגישות', route: '/leadCalendar'},
                 {icon: 'folder', text: 'רשימת ימי עבודה', route: '/diaryList'},
